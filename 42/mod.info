@@ -1,0 +1,4 @@
+name=FMG PZ2Blender Area Export
+id=FMGPZ2BlenderAreaExport
+description=Export an area of the map (every floor, tiles, vehicles, ground items) to a text file for the PZ Scene Setup Blender add-on.
+modversion=0.1.0

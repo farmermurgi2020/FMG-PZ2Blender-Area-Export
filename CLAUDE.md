@@ -1,0 +1,30 @@
+# FMG PZ2Blender Area Export: notes for Claude
+
+General PZ Build 42 rules, workflow, publishing and guideline checks live in the `pz-b42-modding` skill. Load it for
+any work here. This file only holds facts specific to this mod.
+
+- **What it does**: pick a rectangle (world map or two right-clicked tiles), and the game that owns the world writes
+  every loaded tile on every floor, plus vehicles and ground items, to `Zomboid/Lua/FMGPZ2Blender/<name>.txt`.
+  The PZ Scene Setup Blender add-on (`C:\AI\PZ-Scene-Setup`, "Import area") reads it. Plan: that repo's
+  `docs/step3_plan.md`.
+- **Mod ID and network module**: `FMGPZ2BlenderAreaExport`. Never change them.
+- **Who writes**: single player = the local game; multiplayer = the server (`server/` file, admin access level only),
+  so the export holds the server's world. Dedicated (PineHosting): `.cache/Lua/FMGPZ2Blender/`.
+- **Core in `shared/`** (`M.validate`, `M.start`, one job at a time, `COLUMNS_PER_TICK` columns per tick, pcall per
+  tick). Only loaded squares are read; a column whose floor-0 square is missing counts as "not loaded".
+  Floors are clamped to each chunk's `getMinLevel/getMaxLevel`.
+- **File format** (`FORMAT = 1`, tab separated): header lines `FMGPZ2B`, `game`, `map`, `mods` (load order, `;`),
+  `area x1 y1 x2 y2 z1 z2`, `columns ...`; then `O` objects, `V` vehicles, `I` ground items; last line `end` with
+  counts, missing tiles and the floor range found. Change `FORMAT` and the Blender importer together.
+- **Version**: `modversion=` in `42/mod.info` (currently 0.1.0).
+- **Dedicated server**: every mod in `Mods=` must be on every player's PC, so the server test needs a Workshop
+  upload first (Unlisted is fine). Single player and hosted work from `Zomboid\mods`.
+- **GitHub**: repo `FMG-PZ2Blender-Area-Export`, branch `main` (visibility: owner to choose).
+
+## Decisions
+- 2026-12-13: Name "FMG PZ2Blender Area Export", its own repo. Why: owner's call.
+- 2026-12-13: Exports must work in single player, on a hosted game and on a dedicated server (file fetched over SFTP
+  by the Blender add-on). So in multiplayer the server writes the file. Rejected: client-only export.
+- 2026-12-13: Area picking both on the world map and by right-clicking two tiles in the world. Why: owner's call.
+- 2026-12-13: Access: single player always, multiplayer admin access level only (as FMG Vehicle Zoning).
+- 2026-12-13: Ground items are always written (cheap); no option for them.
