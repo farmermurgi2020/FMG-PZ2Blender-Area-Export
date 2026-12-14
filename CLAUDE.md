@@ -14,9 +14,9 @@ any work here. This file only holds facts specific to this mod.
   tick). Only loaded squares are read; a column whose floor-0 square is missing counts as "not loaded".
   Floors are clamped to each chunk's `getMinLevel/getMaxLevel`.
 - **File format** (`FORMAT = 1`, tab separated): header lines `FMGPZ2B`, `game`, `map`, `mods` (load order, `;`),
-  `area x1 y1 x2 y2 z1 z2`, `columns ...`; then `O` objects, `V` vehicles, `I` ground items; last line `end` with
+  `area x1 y1 x2 y2 z1 z2`, `columns ...`; then `O` objects, `V` vehicles, `I` ground items, `L` lights; last line `end` with
   counts, missing tiles and the floor range found. Change `FORMAT` and the Blender importer together.
-- **Version**: `modversion=` in `42/mod.info` (currently 0.1.1).
+- **Version**: `modversion=` in `42/mod.info` (currently 0.1.2).
 - **Dedicated server**: every mod in `Mods=` must be on every player's PC, so the server test needs a Workshop
   upload first (Unlisted is fine). Single player and hosted work from `Zomboid\mods`.
 - **GitHub**: repo `FMG-PZ2Blender-Area-Export`, branch `main` (visibility: owner to choose).
@@ -31,3 +31,8 @@ any work here. This file only holds facts specific to this mod.
 - 2026-12-13 (0.1.1): rooms are written as `name@x,y,z#bx,by` from the room's and building's defs: the game's room ID
   is a 17-digit number Lua's numbers can't hold exactly (0.1.0 merged neighbouring rooms). `I` lines also carry the
   item's turn (`getWorldZRotation`) and clothing texture variant (`getVisual():getTextureChoice()`, -1 if none).
+- 2026-12-14 (0.1.2): `L` lines for every IsoLightSwitch (wall switches, lamps, porch and street lights): switched on
+  (`isActivated`), has power (`haveElectricity` or `hasGridPower`), then each IsoLightSource it holds (colour, radius,
+  position) as kind `lamp`; one with none and a `lightR` sprite property is a lamp from its sprite; else, in a room, a
+  `room` switch. Room light rectangles (IsoRoomLight) have no Lua getters, so Blender lights the room's own tiles.
+  FORMAT stays 1: older add-ons skip unknown line tags.

@@ -138,6 +138,47 @@ local function roomKey(sq)
     return ok and key or "-1"
 end
 
+-- Lights: one "L" line per light a switch / lamp / street light gives off:
+-- L x y z sprite switchedOn powered kind(room|lamp) r g b radius lightX lightY lightZ room
+-- A room switch has no light sources of its own (the game lights its room's ceiling rectangles), so it is written
+-- as kind "room" with the switch's room key; lamps, porch and street lights write each light source they hold, or
+-- the sprite's own light colour and radius when they hold none yet.
+local function writeLights(job, sq, obj, name, room)
+    local ok, err = pcall(function()
+        local x, y, z = sq:getX(), sq:getY(), sq:getZ()
+        local on = obj:isActivated() and 1 or 0
+        local okP, hasPower = pcall(function() return sq:haveElectricity() or sq:hasGridPower() end)
+        local powered = (okP and hasPower) and 1 or 0
+        local lights = obj:getLights()
+        local w = job.writer
+        local n = lights and lights:size() or 0
+        if n > 0 then
+            for i = 0, n - 1 do
+                local l = lights:get(i)
+                w:write(string.format("L\t%d\t%d\t%d\t%s\t%d\t%d\tlamp\t%.3f\t%.3f\t%.3f\t%d\t%d\t%d\t%d\t%s\n",
+                    x, y, z, clean(name), on, powered, l:getR(), l:getG(), l:getB(), l:getRadius(),
+                    l:getX(), l:getY(), l:getZ(), room))
+                job.lights = job.lights + 1
+            end
+            return
+        end
+        local props = obj:getSprite() and obj:getSprite():getProperties()
+        local r = props and tonumber(props:get("lightR"))
+        if r then
+            w:write(string.format("L\t%d\t%d\t%d\t%s\t%d\t%d\tlamp\t%.3f\t%.3f\t%.3f\t%d\t%d\t%d\t%d\t%s\n",
+                x, y, z, clean(name), on, powered, r / 255, (tonumber(props:get("lightG")) or 255) / 255,
+                (tonumber(props:get("lightB")) or 255) / 255, tonumber(props:get("LightRadius")) or 10, x, y, z, room))
+        elseif room ~= "-1" then
+            w:write(string.format("L\t%d\t%d\t%d\t%s\t%d\t%d\troom\t1\t1\t1\t0\t%d\t%d\t%d\t%s\n",
+                x, y, z, clean(name), on, powered, x, y, z, room))
+        else
+            return
+        end
+        job.lights = job.lights + 1
+    end)
+    if not ok then log("light at " .. sq:getX() .. "," .. sq:getY() .. "," .. sq:getZ() .. " not read: " .. tostring(err)) end
+end
+
 local function writeSquare(job, sq)
     local w = job.writer
     local x, y, z = sq:getX(), sq:getY(), sq:getZ()
@@ -167,6 +208,7 @@ local function writeSquare(job, sq)
                     clean(sprite:getType()), flagsOf(sprite:getProperties()), stateOf(obj), room,
                     clean(extrasOf(obj)) }, "\t") .. "\n")
                 job.objects = job.objects + 1
+                if instanceof(obj, "IsoLightSwitch") then writeLights(job, sq, obj, name, room) end
             end
         end
     end
@@ -211,8 +253,8 @@ end
 
 local function summary(job)
     local total = (job.x2 - job.x1 + 1) * (job.y2 - job.y1 + 1)
-    local text = string.format("%s: %d objects, %d vehicles, %d ground items, floors %s to %s.",
-        job.name, job.objects, job.vehicles, job.items,
+    local text = string.format("%s: %d objects, %d vehicles, %d ground items, %d lights, floors %s to %s.",
+        job.name, job.objects, job.vehicles, job.items, job.lights,
         job.zHigh >= job.zLow and job.zLow or "-", job.zHigh >= job.zLow and job.zHigh or "-")
     if job.missing > 0 then
         text = text .. string.format(" %d of %d tiles were not loaded: stand closer and export again.", job.missing, total)
@@ -278,7 +320,7 @@ function M.start(spec, report)
     job.report = report
     job.path = M.FOLDER .. "/" .. spec.name .. ".txt"
     job.x, job.y = spec.x1, spec.y1
-    job.objects, job.vehicles, job.items, job.missing = 0, 0, 0, 0
+    job.objects, job.vehicles, job.items, job.missing, job.lights = 0, 0, 0, 0, 0
     job.zLow, job.zHigh = 999, -999
     job.seen = {}
     job.lastProgress = getTimestampMs()
@@ -293,7 +335,8 @@ function M.start(spec, report)
         writer:write(string.format("area\t%d\t%d\t%d\t%d\t%d\t%d\n", job.x1, job.y1, job.x2, job.y2, job.z1, job.z2))
         writer:write("columns\tO\tx\ty\tz\tsprite\tobject\ttype\tflags\tstate\troom\textras\n")
         writer:write("columns\tV\tscript\tx\ty\tz\tangleX\tangleY\tangleZ\tskin\thue\tsaturation\tvalue\n")
-        writer:write("columns\tI\titem\tx\ty\tz\n")
+        writer:write("columns\tI\titem\tx\ty\tz\trot\ttex\n")
+        writer:write("columns\tL\tx\ty\tz\tsprite\ton\tpowered\tkind\tr\tg\tb\tradius\tlightX\tlightY\tlightZ\troom\n")
     end)
     if not okHeader then
         pcall(function() writer:close() end)
