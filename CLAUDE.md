@@ -30,7 +30,7 @@ any work here. This file only holds facts specific to this mod.
 - 2026-12-13: Ground items are always written (cheap); no option for them.
 - 2026-12-13 (0.1.1): rooms are written as `name@x,y,z#bx,by` from the room's and building's defs: the game's room ID
   is a 17-digit number Lua's numbers can't hold exactly (0.1.0 merged neighbouring rooms). `I` lines also carry the
-  item's turn (`getWorldZRotation`) and clothing texture variant (`getVisual():getTextureChoice()`, -1 if none).
+  item's turn (`InventoryItem.getWorldZRotation`; 0.1.1 asked the world object, which lacks it, so every turn was 0) and clothing texture variant (`getVisual():getTextureChoice()`, -1 if none).
 - 2026-12-14 (0.1.2): `L` lines for every IsoLightSwitch (wall switches, lamps, porch and street lights): switched on
   (`isActivated`), has power (`haveElectricity` or `hasGridPower`), then each IsoLightSource it holds (colour, radius,
   position) as kind `lamp`; one with none and a `lightR` sprite property is a lamp from its sprite; else, in a room, a
