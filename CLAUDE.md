@@ -16,7 +16,7 @@ any work here. This file only holds facts specific to this mod.
 - **File format** (`FORMAT = 1`, tab separated): header lines `FMGPZ2B`, `game`, `map`, `mods` (load order, `;`),
   `area x1 y1 x2 y2 z1 z2`, `columns ...`; then `O` objects, `V` vehicles, `I` ground items; last line `end` with
   counts, missing tiles and the floor range found. Change `FORMAT` and the Blender importer together.
-- **Version**: `modversion=` in `42/mod.info` (currently 0.1.0).
+- **Version**: `modversion=` in `42/mod.info` (currently 0.1.1).
 - **Dedicated server**: every mod in `Mods=` must be on every player's PC, so the server test needs a Workshop
   upload first (Unlisted is fine). Single player and hosted work from `Zomboid\mods`.
 - **GitHub**: repo `FMG-PZ2Blender-Area-Export`, branch `main` (visibility: owner to choose).
@@ -28,3 +28,6 @@ any work here. This file only holds facts specific to this mod.
 - 2026-12-13: Area picking both on the world map and by right-clicking two tiles in the world. Why: owner's call.
 - 2026-12-13: Access: single player always, multiplayer admin access level only (as FMG Vehicle Zoning).
 - 2026-12-13: Ground items are always written (cheap); no option for them.
+- 2026-12-13 (0.1.1): rooms are written as `name@x,y,z#bx,by` from the room's and building's defs: the game's room ID
+  is a 17-digit number Lua's numbers can't hold exactly (0.1.0 merged neighbouring rooms). `I` lines also carry the
+  item's turn (`getWorldZRotation`) and clothing texture variant (`getVisual():getTextureChoice()`, -1 if none).

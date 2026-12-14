@@ -1,6 +1,6 @@
 # Roadmap: FMG PZ2Blender Area Export
 Stage: alpha
-Current version: 0.1.0
+Current version: 0.1.1
 
 Scope: export an in-game area (all floors: tiles, vehicles, ground items) to a text file for the PZ Scene Setup
 Blender add-on; works in single player, on a hosted game and on a dedicated server.

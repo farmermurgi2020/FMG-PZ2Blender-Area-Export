@@ -16,7 +16,9 @@ Only tiles the game has loaded are written, so stand in or next to the area. Max
 ## What's in the file
 Tab-separated text: a header (format version, game version, map, mod list, area), then one line per object (`O`:
 position, floor, sprite, object type, tile flags, door/window state, room, overlay sprites), vehicle (`V`: script,
-position, angles, skin, colour) and ground item (`I`), and an `end` line with counts.
+position, angles, skin, colour) and ground item (`I`: type, position, turn, clothing texture variant), and an `end`
+line with counts. The room column is `<room name>@<x>,<y>,<z>#<building x>,<building y>` (`-1` outside).
 
 ## Status
-0.1.0, not yet tested in-game (Build 42.22).
+0.1.1. Tested in single player and a game hosted from this PC (Build 42.22, 2026-12-13); a dedicated server is not
+tested yet.

@@ -148,8 +148,15 @@ local function writeSquare(job, sq)
         if instanceof(obj, "IsoWorldInventoryObject") then
             local item = obj:getItem()
             if item then
-                w:write(string.format("I\t%s\t%.3f\t%.3f\t%.3f\n", clean(item:getFullType()),
-                    obj:getWorldPosX(), obj:getWorldPosY(), obj:getWorldPosZ()))
+                -- turn (degrees about the vertical) and the clothing texture variant, -1 when the item has none
+                local okR, rot = pcall(function() return obj:getWorldZRotation() end)
+                local okT, tex = pcall(function()
+                    local v = item:getVisual()
+                    return v and v:getTextureChoice() or -1
+                end)
+                w:write(string.format("I\t%s\t%.3f\t%.3f\t%.3f\t%.1f\t%d\n", clean(item:getFullType()),
+                    obj:getWorldPosX(), obj:getWorldPosY(), obj:getWorldPosZ(),
+                    okR and tonumber(rot) or 0, okT and tonumber(tex) or -1))
                 job.items = job.items + 1
             end
         else
