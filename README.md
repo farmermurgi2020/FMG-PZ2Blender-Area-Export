@@ -20,5 +20,6 @@ position, angles, skin, colour) ground item (`I`: type, position, turn, clothing
 has power, `room` or `lamp`, colour, radius, light position, room), and an `end` line with counts. The room column is `<room name>@<x>,<y>,<z>#<building x>,<building y>` (`-1` outside).
 
 ## Status
-0.1.2 (lights; not tested in-game yet). 0.1.1 tested in single player and a game hosted from this PC (Build 42.22, 2026-12-13); a dedicated server is not
-tested yet.
+0.1.2. Tested in single player (lights, ground items, basements: 2026-12-14) and a game hosted from this PC (0.1.1,
+2026-12-13), Build 42.22. A dedicated server is not tested yet. Multiplayer needs the account's access level to be
+`admin` (a custom role name doesn't pass the check yet).

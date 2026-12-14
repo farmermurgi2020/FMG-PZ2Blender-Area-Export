@@ -36,3 +36,5 @@ any work here. This file only holds facts specific to this mod.
   position) as kind `lamp`; one with none and a `lightR` sprite property is a lamp from its sprite; else, in a room, a
   `room` switch. Room light rectangles (IsoRoomLight) have no Lua getters, so Blender lights the room's own tiles.
   FORMAT stays 1: older add-ons skip unknown line tags.
+- 2026-12-14: first Workshop upload public (owner). The poster keeps Gemini's Blender logo in the "PZ 2 BLENDER" row
+  (owner's choice, knowing Steam's no-other-brands rule). Inspiration text: the Thunderdome intro video.
