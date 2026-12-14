@@ -120,10 +120,28 @@ local function modList()
     return table.concat(out, ";")
 end
 
+-- Room key: "<name>@<x>,<y>,<z>#<building x>,<building y>" from the room's and building's defs (whole numbers).
+-- The game's room ID is a 17-digit number that Lua's numbers can't hold exactly, so neighbouring rooms came out the
+-- same in 0.1.0. "-1" outside.
+local function roomKey(sq)
+    local ok, key = pcall(function()
+        local room = sq:getRoom()
+        if not room then return "-1" end
+        local def = room:getRoomDef()
+        if not def then return "-1" end
+        local key = string.format("%s@%d,%d,%d", tostring(def:getName() or "room"), def:getX(), def:getY(), def:getZ())
+        local b = room:getBuilding()
+        local bdef = b and b:getDef()
+        if bdef then key = key .. string.format("#%d,%d", bdef:getX(), bdef:getY()) end
+        return key
+    end)
+    return ok and key or "-1"
+end
+
 local function writeSquare(job, sq)
     local w = job.writer
     local x, y, z = sq:getX(), sq:getY(), sq:getZ()
-    local room = tostring(sq:getRoomID() or -1)
+    local room = clean(roomKey(sq))
     local objects = sq:getObjects()
     for i = 0, objects:size() - 1 do
         local obj = objects:get(i)
