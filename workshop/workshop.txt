@@ -1,4 +1,5 @@
 version=1
+id=3856186816
 title=FMG PZ2Blender Area Export
 description=[h2]FMG PZ2Blender Area Export[/h2]
 description=Export any part of the map, every floor from the basement to the roof, to a file that the free Blender add-on [url=https://github.com/farmermurgi2020/PZ-Scene-Setup]PZ Scene Setup[/url] rebuilds in 3D: houses, furniture, roofs, trees, cars, items on the ground and the lights. Made for trailers, server intros, screenshots and videos.
@@ -42,7 +43,5 @@ description=
 description=[h2]Support me[/h2]
 description=My mods are free and always will be. If one made your run better, a coffee helps keep them coming:
 description=[url=https://ko-fi.com/farmermurgi][img]https://raw.githubusercontent.com/farmermurgi2020/fmg-workshop-assets/main/kofi-support.gif[/img][/url]
-description=
-description=Mod ID: FMGPZ2BlenderAreaExport
 tags=Build 42;Multiplayer
 visibility=public
