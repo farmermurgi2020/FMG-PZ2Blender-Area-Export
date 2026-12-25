@@ -38,7 +38,7 @@ description=FMG PZ2Blender Area Export is built for and optimized on the Thunder
 description=
 description=[h2]Join the Discord[/h2]
 description=Report bugs, suggest features, or join the Thunderdome crew:
-description=[url=https://discord.gg/mBTrEp8hp][img]https://raw.githubusercontent.com/farmermurgi2020/fmg-workshop-assets/main/discord.gif[/img][/url]
+description=[url=https://discord.gg/nrweMUpz4G][img]https://raw.githubusercontent.com/farmermurgi2020/fmg-workshop-assets/main/discord.gif[/img][/url]
 description=
 description=[h2]Support me[/h2]
 description=My mods are free and always will be. If one made your run better, a coffee helps keep them coming:
